@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Баги{% endblock %}
+{% block body %}
+  <div class="crumb"><a href="/">Проекты</a> / {{ project.name if project else 'Баги' }}</div>
+  <h1>{{ 'Баги проекта' if project else 'Все баги' }}</h1>
+  {% if can_report %}<a class="btn btn-primary"
+                        href="/projects/{{ project.id }}/bugs/new">Зарегистрировать баг</a>{% endif %}
+  <div class="filters">
+    <div>
+      <label for="query">Поиск</label><input class="form-control"
+                                             id="query"
+                                             placeholder="Название или номер бага">
+    </div>
+    <div>
+      <label for="priority-filter">Приоритет</label>
+      <select id="priority-filter" class="form-select">
+        <option value="">Все приоритеты</option>
+        {% for p in priorities %}
+          <option>{{ p }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr><th>ID</th><th>Название</th>{% if not project %}<th>Проект</th>{% endif %}<th>Статус</th><th>Приоритет</th><th>Ответственный</th><th>Дедлайн</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bugs %}
+          <tr data-search="#{{ b.number }} {{ b.title }}"
+              data-priority="{{ b.priority }}">
+            <td>
+              <a href="/projects/{{ b.project_id }}/bugs/{{ b.number }}">#{{ b.number }}</a>
+            </td>
+            <td>
+              <a href="/projects/{{ b.project_id }}/bugs/{{ b.number }}">{{ b.title }}</a>
+            </td>{% if not project %}<td>{{ b.project_name }}</td>{% endif %}<td>{{ b.status }}</td>
+            <td>{{ b.priority or '—' }}</td>
+            <td>Не назначен</td>
+            <td>—</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7">Багов пока нет.{% if not project %} <a href="/">Перейти к проектам</a>.{% endif %}</td>
+          </tr>
+        {% endfor %}
+        <tr id="no-matches" hidden>
+          <td colspan="7">По вашему запросу ничего не найдено.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

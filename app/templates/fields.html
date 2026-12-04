@@ -1,0 +1,44 @@
+{% macro error(name) %}
+  {% if errors.get(name) %}
+    <div class="invalid-feedback d-block" role="alert">{{ errors[name] }}</div>{% endif %}
+{% endmacro %}
+{% macro field(name, label, required=false, type='text', rows=0, placeholder='', autocomplete='off') %}
+  <div><label class="form-label" for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
+    {% if rows %}
+      <textarea id="{{ name }}"
+                class="form-control"
+                name="{{ name }}"
+                rows="{{ rows }}"
+                maxlength="8000"
+                placeholder="{{ placeholder }}"
+                {% if required %}required{% endif %}>{{ values.get(name,'') }}</textarea>
+    {% else %}
+      <input id="{{ name }}"
+             class="form-control"
+             type="{{ type }}"
+             name="{{ name }}"
+             autocomplete="{{ autocomplete }}"
+             placeholder="{{ placeholder }}"
+             maxlength="{{ 256 if type == 'password' else 8000 }}"
+             {% if type != 'password' %}value="{{ values.get(name,'') }}"{% endif %}
+             {% if required %}required{% endif %}>
+    {% endif %}{{ error(name) }}</div>
+{% endmacro %}
+{% macro select(name, label, options) %}
+  <div>
+    <label class="form-label" for="{{ name }}">{{ label }}</label>
+    <select class="form-select" id="{{ name }}" name="{{ name }}">
+      <option value="">Не указано</option>
+      {% for option in options %}
+        <option {% if values.get(name)==option %}selected{% endif %}>{{ option }}</option>
+      {% endfor %}
+    </select>{{ error(name) }}
+  </div>
+{% endmacro %}
+{% macro actions(label, cancel) %}
+  <small>* Обязательные поля</small>
+  <div class="actions">
+    <button class="btn btn-primary">{{ label }}</button><a class="btn btn-outline-secondary"
+                                                           href="{{ cancel }}">Отмена</a>
+  </div>
+{% endmacro %}

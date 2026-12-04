@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "fields.html" import field, actions with context %}
+{% block title %}Добавить проект{% endblock %}
+{% block body %}
+  <div class="crumb"><a href="/">Проекты</a> / Новый проект</div>
+  <h1>Добавить проект</h1>
+  <form class="stack narrow" method="post">
+    {{ field('name','Название ПО',true) }}
+    {{ field('description','Описание',rows=3) }}
+    {{ field('current_version','Текущая версия',true,placeholder='1.0.0') }}
+    {{ field('repository_url','Ссылка на репозиторий',type='url',placeholder='https://github.com/team/project') }}
+    <section aria-labelledby="members-label">
+      <div class="form-label" id="members-label">Участники проекта</div>
+      <details id="member-picker" {% if errors.members %}open{% endif %}>
+        <summary class="form-select">Выбрать участников<span id="member-count"></span></summary>
+        <div class="border rounded p-2">
+          <input type="search"
+                 class="form-control mb-2"
+                 id="member-search"
+                 aria-label="Поиск участников"
+                 placeholder="Поиск по имени или почте">
+          <div style="max-height: 16rem; overflow-y: auto">
+            {% for account in accounts %}
+              {% set creator = account.id == user.id %}
+              <div class="member-option border-bottom p-2"
+                   data-account="{{ account.display_name }} {{ account.email }}">
+                <label>
+                  <input type="checkbox"
+                         class="form-check-input me-1"
+                         name="member_id"
+                         value="{{ account.id }}"
+                         {% if creator or account.id in selected %}checked{% endif %}
+                         {% if creator %}disabled{% endif %}>
+                  {{ account.display_name }} · {{ account.email }}
+                </label>
+                {% if creator %}<small>Вы · Тимлид</small>
+                {% else %}
+                  <select class="form-select mt-1"
+                          name="role_{{ account.id }}"
+                          aria-label="Роль участника {{ account.email }}"
+                          {% if account.id not in selected %}hidden disabled{% endif %}>
+                    {% for role in roles %}
+                      <option {% if role == selected.get(account.id, 'Разработчик') %}selected{% endif %}>{{ role }}</option>
+                    {% endfor %}
+                  </select>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <small id="no-accounts" hidden>Пользователи не найдены.</small>
+          </div>
+        </div>
+      </details>
+      {% if errors.members %}
+        <div class="invalid-feedback d-block" role="alert">{{ errors.members }}</div>{% endif %}
+    </section>
+    {{ actions('Создать проект', '/') }}
+  </form>
+{% endblock %}

@@ -1,0 +1,390 @@
+<mxfile host="Electron">
+  <diagram id="01_bug_lifecycle_activity_RU" name="Диаграмма активности">
+    <mxGraphModel dx="2946" dy="1752" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3400" pageHeight="6100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="html=1;rounded=0;fillColor=#000000;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=ellipse;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="1575" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="registrationMerge" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontSize=24;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1580" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="form" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#FAD9E7;fontSize=26;" value="&lt;div&gt;Заполнить описание бага&lt;br&gt;и при необходимости приложить файлы&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="900" x="1150" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="formValid" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=24;" value="&lt;div&gt;Данные&lt;br&gt;корректны?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="1480" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="formErrors" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Показать ошибки полей&lt;br&gt;Сохранить ввод; не записывать данные&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="740" x="150" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="newBug" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Присвоить уникальный номер&lt;br&gt;Сохранить баг и историю; статус «Новый»&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewMerge" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontSize=24;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1580" y="1380" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#E5DCF4;fontSize=26;" value="Рассмотреть описание бага&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="900" x="1150" y="1500" as="geometry" />
+        </mxCell>
+        <mxCell id="reviewDecision" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#E5DCF4;fontSize=24;" value="&lt;div&gt;Решение&lt;br&gt;по багу?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="240" x="1480" y="1750" as="geometry" />
+        </mxCell>
+        <mxCell id="requestInfo" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#E5DCF4;fontSize=26;" value="&lt;div&gt;Запросить уточнение&lt;br&gt;Сохранить причину; «Требует уточнения»&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="740" x="150" y="1765" as="geometry" />
+        </mxCell>
+        <mxCell id="provideInfo" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#FAD9E7;fontSize=26;" value="&lt;div&gt;Дополнить описание бага&lt;br&gt;Сохранить историю; статус «Новый»&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="740" x="150" y="2050" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#E5DCF4;fontSize=26;" value="&lt;div&gt;Указать причину отклонения&lt;br&gt;Сохранить историю; статус «Отклонён»&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="700" x="2400" y="1765" as="geometry" />
+        </mxCell>
+        <mxCell id="rejectedEnd" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=ellipse;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="2725" y="2030" as="geometry" />
+        </mxCell>
+        <mxCell id="rejectedEnd-inner" parent="rejectedEnd" style="shape=ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1">
+          <mxGeometry height="32" width="32" x="9" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="planningMerge" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontSize=24;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1580" y="1970" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#E5DCF4;fontSize=26;" value="&lt;div&gt;Задать приоритет, основание,&lt;br&gt;ответственного, дату начала и дедлайн&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="planValid" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=24;" value="&lt;div&gt;План&lt;br&gt;корректен?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="1480" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="planErrors" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Показать ошибки плана&lt;br&gt;Не записывать данные; сохранить ввод&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="740" x="150" y="2370" as="geometry" />
+        </mxCell>
+        <mxCell id="planned" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Сохранить план и историю&lt;br&gt;Статус «Запланирован»&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="2670" as="geometry" />
+        </mxCell>
+        <mxCell id="startWork" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#DDEBFA;fontSize=26;" value="&lt;div&gt;Взять баг&lt;br&gt;Сохранить «В работе» и историю&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="2950" as="geometry" />
+        </mxCell>
+        <mxCell id="implementationMerge" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontSize=24;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1580" y="3210" as="geometry" />
+        </mxCell>
+        <mxCell id="implement" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#DDEBFA;fontSize=26;" value="&lt;div&gt;Исправить ошибку&lt;br&gt;в репозитории проекта&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="3340" as="geometry" />
+        </mxCell>
+        <mxCell id="submissionMerge" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontSize=24;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1580" y="3550" as="geometry" />
+        </mxCell>
+        <mxCell id="submit" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#DDEBFA;fontSize=26;" value="&lt;div&gt;Описать исправление, указать&lt;br&gt;релиз и ссылку на коммит / запрос слияния&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="3670" as="geometry" />
+        </mxCell>
+        <mxCell id="submissionValid" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=24;" value="&lt;div&gt;Поля&lt;br&gt;корректны?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="1480" y="3940" as="geometry" />
+        </mxCell>
+        <mxCell id="submissionErrors" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Показать ошибки полей и ссылки&lt;br&gt;Не создавать попытку исправления&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="740" x="150" y="3940" as="geometry" />
+        </mxCell>
+        <mxCell id="inReview" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Создать попытку исправления&lt;br&gt;Сохранить историю; статус «На проверке»&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="4250" as="geometry" />
+        </mxCell>
+        <mxCell id="retest" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#FAD9E7;fontSize=26;" value="&lt;div&gt;Повторить шаги ошибки&lt;br&gt;Записать проверенный релиз и результат&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="900" x="1150" y="4540" as="geometry" />
+        </mxCell>
+        <mxCell id="passed" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=rhombus;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#FAD9E7;fontSize=24;" value="&lt;div&gt;Баг&lt;br&gt;исправлен?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="160" width="240" x="1480" y="4810" as="geometry" />
+        </mxCell>
+        <mxCell id="failed" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Сохранить неуспешную проверку&lt;br&gt;и причину; статус «В работе»&lt;br&gt;Оставить ответственного и план&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="700" x="2400" y="4800" as="geometry" />
+        </mxCell>
+        <mxCell id="closed" parent="1" style="html=1;rounded=0;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;rounded=1;arcSize=12;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fillColor=#EAEAEA;fontSize=26;" value="&lt;div&gt;Сохранить успешную проверку&lt;br&gt;и историю; статус «Закрыт»&lt;br&gt;Показать релиз, результат и историю&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="180" width="900" x="1150" y="5350" as="geometry" />
+        </mxCell>
+        <mxCell id="closedEnd" parent="1" style="html=1;rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;shape=ellipse;fontColor=#000000;fontFamily=Arial;fontSize=26;fontStyle=0;whiteSpace=wrap;" value="" vertex="1">
+          <mxGeometry height="50" width="50" x="1575" y="5660" as="geometry" />
+        </mxCell>
+        <mxCell id="closedEnd-inner" parent="closedEnd" style="shape=ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1">
+          <mxGeometry height="32" width="32" x="9" y="9" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-start-registrationMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="390" as="sourcePoint" />
+            <mxPoint x="1600" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-registrationMerge-form" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="460" as="sourcePoint" />
+            <mxPoint x="1600" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-form-formValid" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="680" as="sourcePoint" />
+            <mxPoint x="1600" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-formValid-formErrors" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="880" as="sourcePoint" />
+            <mxPoint x="890" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-7" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[нет]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="240" x="1000" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-formErrors-registrationMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="440" />
+            </Array>
+            <mxPoint x="520" y="800" as="sourcePoint" />
+            <mxPoint x="1580" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-9" parent="1" style="text;html=1;strokeColor=none;fillColor=#ffffff;align=center;verticalAlign=top;fontColor=#000000;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;Исправить данные&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="350" x="710" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-formValid-newBug" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="960" as="sourcePoint" />
+            <mxPoint x="1600" y="1100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-11" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[да]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="220" x="1635" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-newBug-reviewMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="1250" as="sourcePoint" />
+            <mxPoint x="1600" y="1380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-reviewMerge-review" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="1420" as="sourcePoint" />
+            <mxPoint x="1600" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-review-reviewDecision" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="1630" as="sourcePoint" />
+            <mxPoint x="1600" y="1750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-reviewDecision-requestInfo" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="1840" as="sourcePoint" />
+            <mxPoint x="890" y="1840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-16" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[нужно уточнение]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="360" x="990" y="1770" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-requestInfo-provideInfo" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="1915" as="sourcePoint" />
+            <mxPoint x="520" y="2050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-provideInfo-reviewMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="80" y="2125" />
+              <mxPoint x="80" y="1400" />
+            </Array>
+            <mxPoint x="150" y="2125" as="sourcePoint" />
+            <mxPoint x="1580" y="1400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-19" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;Повторное рассмотрение&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="400" x="420" y="1350" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-reviewDecision-reject" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1720" y="1840" as="sourcePoint" />
+            <mxPoint x="2400" y="1840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-21" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[отклонить]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="300" x="1910" y="1770" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-reject-rejectedEnd" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2750" y="1915" as="sourcePoint" />
+            <mxPoint x="2750" y="2030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-reviewDecision-planningMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="1930" as="sourcePoint" />
+            <mxPoint x="1600" y="1970" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-24" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[подтверждён]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="300" x="1650" y="1940" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-planningMerge-plan" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="2010" as="sourcePoint" />
+            <mxPoint x="1600" y="2100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-plan-planValid" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="2250" as="sourcePoint" />
+            <mxPoint x="1600" y="2370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-planValid-planErrors" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="2450" as="sourcePoint" />
+            <mxPoint x="890" y="2450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-28" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[нет]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="220" x="1030" y="2400" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-planErrors-planningMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="2290" />
+              <mxPoint x="1000" y="2290" />
+              <mxPoint x="1000" y="1990" />
+            </Array>
+            <mxPoint x="520" y="2370" as="sourcePoint" />
+            <mxPoint x="1580" y="1990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-planValid-planned" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="2530" as="sourcePoint" />
+            <mxPoint x="1600" y="2670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-31" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[да]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="220" x="1640" y="2560" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-planned-startWork" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="2820" as="sourcePoint" />
+            <mxPoint x="1600" y="2950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-startWork-implementationMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="3100" as="sourcePoint" />
+            <mxPoint x="1600" y="3210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-implementationMerge-implement" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="3250" as="sourcePoint" />
+            <mxPoint x="1600" y="3340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-implement-submissionMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="3490" as="sourcePoint" />
+            <mxPoint x="1600" y="3550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-submissionMerge-submit" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="3590" as="sourcePoint" />
+            <mxPoint x="1600" y="3670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-submit-submissionValid" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="3820" as="sourcePoint" />
+            <mxPoint x="1600" y="3940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-submissionValid-submissionErrors" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="4020" as="sourcePoint" />
+            <mxPoint x="890" y="4020" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-39" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[нет]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="220" x="1020" y="3970" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-submissionErrors-submissionMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="3570" />
+            </Array>
+            <mxPoint x="520" y="3940" as="sourcePoint" />
+            <mxPoint x="1580" y="3570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-submissionValid-inReview" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="4100" as="sourcePoint" />
+            <mxPoint x="1600" y="4250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-42" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[да]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="220" x="1640" y="4130" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-inReview-retest" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="4400" as="sourcePoint" />
+            <mxPoint x="1600" y="4540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-retest-passed" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="4690" as="sourcePoint" />
+            <mxPoint x="1600" y="4810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-passed-failed" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1720" y="4890" as="sourcePoint" />
+            <mxPoint x="2400" y="4890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-46" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[нет]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="260" x="1940" y="4840" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-failed-implementationMerge" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="5190" />
+              <mxPoint x="3260" y="5190" />
+              <mxPoint x="3260" y="3230" />
+            </Array>
+            <mxPoint x="2750" y="4980" as="sourcePoint" />
+            <mxPoint x="1620" y="3230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-passed-closed" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="4970" as="sourcePoint" />
+            <mxPoint x="1600" y="5350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="text-49" parent="1" style="text;html=1;align=center;verticalAlign=top;fontFamily=Arial;fontStyle=0;whiteSpace=wrap;fontSize=23;" value="&lt;div&gt;[да]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="240" x="1640" y="5080" as="geometry" />
+        </mxCell>
+        <mxCell id="flow-closed-closedEnd" edge="1" parent="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;endArrow=none;endArrow=block;endFill=1;endSize=13;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1600" y="5530" as="sourcePoint" />
+            <mxPoint x="1600" y="5660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-tester" parent="1" style="html=1;rounded=0;fillColor=#FAD9E7;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;fontSize=26;" value="&lt;div&gt;Тестировщик&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="780" x="80" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-developer" parent="1" style="html=1;rounded=0;fillColor=#DDEBFA;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;fontSize=26;" value="&lt;div&gt;Разработчик&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="780" x="900" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-lead" parent="1" style="html=1;rounded=0;fillColor=#E5DCF4;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;fontSize=26;" value="&lt;div&gt;Тимлид&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="780" x="1720" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-system" parent="1" style="html=1;rounded=0;fillColor=#EAEAEA;strokeColor=#000000;fontColor=#000000;fontFamily=Arial;fontStyle=1;align=center;verticalAlign=middle;fontSize=26;" value="&lt;div&gt;Система&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="780" x="2540" y="185" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

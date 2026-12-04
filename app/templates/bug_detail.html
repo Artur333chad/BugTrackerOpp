@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Баг #{{ bug.number }}{% endblock %}
+{% block body %}
+  <div class="crumb"><a href="/">Проекты</a> / <a href="/projects/{{ project.id }}/bugs">{{ project.name }}</a> / Баг #{{ bug.number }}</div>
+  <h1>#{{ bug.number }} · {{ bug.title }}</h1>
+  <div class="split">
+    <dl class="details">
+      {% for key,label in [('description','Описание'),('steps','Шаги воспроизведения'),('expected','Ожидаемый результат'),('actual','Фактический результат')] %}
+        <dt>{{ label }}</dt>
+        <dd>
+          {{ bug[key] }}
+        </dd>
+      {% endfor %}
+      {% if files %}<dt>Вложения</dt>
+        {% for f in files %}<dd><a download
+                                   href="/projects/{{ project.id }}/files/{{ f.id }}">{{ f.filename }}</a></dd>
+        {% endfor %}
+      {% endif %}
+    </dl>
+    <aside>
+      <h2>{{ bug.status }}</h2>
+      <dl>
+        {% for key,label in [('display_name','Автор'),('version','Версия с ошибкой'),('priority','Предлагаемый приоритет'),('environment','Окружение')] %}
+          <dt>{{ label }}</dt>
+          <dd>
+            {{ bug[key] or '—' }}
+          </dd>
+        {% endfor %}
+      </dl>
+    </aside>
+  </div>
+  <a href="/projects/{{ project.id }}/bugs">Вернуться к списку багов</a>
+{% endblock %}

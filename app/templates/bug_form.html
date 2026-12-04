@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "fields.html" import field, select, error, actions with context %}
+{% block title %}Зарегистрировать баг{% endblock %}
+{% block body %}
+  <div class="crumb"><a href="/">Проекты</a> / <a href="/projects/{{ project.id }}/bugs">{{ project.name }}</a> / Новый баг</div>
+  <h1>Зарегистрировать баг</h1>
+  <div class="split">
+    <form class="stack" method="post" enctype="multipart/form-data">
+      <div class="pair">
+        <div>
+          <label for="project" class="form-label">ПО *</label>
+          <select id="project" name="selected_project" class="form-select">
+            {% for p in projects %}
+              <option value="{{ p.id }}"
+                      data-version="{{ p.current_version }}"
+                      {% if p.id == project.id %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {{ field('version','Версия с ошибкой',true) }}
+      </div>
+      {{ field('title','Название',true) }}
+      {{ field('description','Описание',true,rows=2) }}
+      {{ field('steps','Шаги воспроизведения',true,rows=3) }}
+      <div class="pair">
+        {{ field('expected','Ожидаемый результат',true,rows=2) }}
+        {{ field('actual','Фактический результат',true,rows=2) }}
+      </div>
+      <div class="pair">
+        {{ select('priority','Предлагаемый приоритет',priorities) }}
+        {{ select('environment','Окружение',environments) }}
+      </div>
+      <div>
+        <label class="btn btn-outline-secondary file-label">
+          Прикрепить файлы<input type="file"
+                                 multiple
+                                 name="files"
+                                 id="files"
+                                 class="visually-hidden">
+        </label>
+        <small id="filenames"></small>{{ error("files") }}
+      </div>
+      {{ actions('Зарегистрировать','/projects/' ~ project.id ~ '/bugs') }}
+    </form>
+    <aside>
+      <h2>После регистрации</h2>
+      <p>Баг получит номер и статус «Новый».</p>
+      <p>К описанию можно приложить скриншоты и логи.</p>
+    </aside>
+  </div>
+{% endblock %}

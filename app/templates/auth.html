@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "fields.html" import field with context %}
+{% block title %}{{ 'Регистрация' if register else 'Вход' }}{% endblock %}
+{% block body %}
+  <section class="auth">
+    <h1>{{ 'Создать аккаунт' if register else 'Вход в баг-трекер' }}</h1>
+    <form method="post" class="stack">
+      {% if register %}{{ field('display_name','Имя',true,autocomplete='name') }}{% endif %}
+      {{ field('email','Электронная почта',true,'email',autocomplete='username') }}
+      {{ field('password','Пароль',true,'password',placeholder='Минимум 8 символов' if register else '',autocomplete='new-password' if register else 'current-password') }}
+      <div class="actions">
+        <button class="btn btn-primary">{{ 'Создать аккаунт' if register else 'Войти' }}</button>
+        <a href="{{ '/login' if register else '/register' }}">{{ 'Войти' if register else 'Создать аккаунт' }}</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

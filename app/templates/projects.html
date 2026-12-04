@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Проекты{% endblock %}
+{% block body %}
+  <h1>Проекты</h1>
+  {% if user.can_create_project %}
+    <a class="btn btn-primary" href="/projects/new">Добавить проект</a>
+  {% endif %}
+  <p class="hint">Выберите ПО, для которого нужно отслеживать баги.</p>
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Название ПО</th>
+          <th>Версия</th>
+          <th>Всего багов</th>
+          <th>Открыто</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in projects %}
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.current_version }}</td>
+            <td>{{ p.total }}</td>
+            <td>{{ p.open_count }}</td>
+            <td>
+              <a href="/projects/{{ p.id }}/bugs">Открыть баги →</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5">{% if user.can_create_project %}Проектов пока нет. Добавьте первый проект.{% else %}Вы пока не участвуете в проектах.{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Показано проектов · {{ projects|length }}</p>
+{% endblock %}

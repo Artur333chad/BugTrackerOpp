@@ -1,0 +1,287 @@
+<mxfile host="Electron">
+  <diagram id="bug-tracker-components" name="Component Diagram">
+    <mxGraphModel dx="3535" dy="2103" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4700" pageHeight="3950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="backend" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;container=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="2250" width="3310" x="120" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-title" parent="backend" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=29;fontStyle=1;" value="«subsystem» Bug Tracker Backend" vertex="1">
+          <mxGeometry height="44" width="1000" x="35" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="backend" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="330" width="720" x="1280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="api-stereotype" parent="api" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="api-title" parent="api" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Application API" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="api-body" parent="api" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;HTTP controllers&lt;br&gt;Authentication and input validation&lt;br&gt;Routes requests to backend modules&lt;br&gt;Provides: IBugTrackerAPI&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="api-glyph" parent="api" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="api-tab-0" parent="api" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="api-tab-1" parent="api" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="project" parent="backend" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="340" width="720" x="1280" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="project-stereotype" parent="project" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="project-title" parent="project" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Project Management" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="project-body" parent="project" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Project, User, ProjectMember, Environment&lt;br&gt;Projects, memberships and role checks&lt;br&gt;Provides: IProjectService, IProjectAccess&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="project-glyph" parent="project" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="project-tab-0" parent="project" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="project-tab-1" parent="project" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="bug" parent="backend" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="340" width="720" x="70" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="bug-stereotype" parent="bug" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="bug-title" parent="bug" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Bug Workflow" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="bug-body" parent="bug" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Bug, FixPlan, FixAttempt, Verification&lt;br&gt;Registration, planning and status changes&lt;br&gt;Search, filters and overdue checks&lt;br&gt;Provides: IBugService&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="bug-glyph" parent="bug" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="bug-tab-0" parent="bug" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="bug-tab-1" parent="bug" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment" parent="backend" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="340" width="720" x="2490" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-stereotype" parent="attachment" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-title" parent="attachment" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Attachment Management" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-body" parent="attachment" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Attachment&lt;br&gt;Upload validation and authorized downloads&lt;br&gt;File metadata and verification links&lt;br&gt;Provides: IAttachmentService&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-glyph" parent="attachment" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-tab-0" parent="attachment" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="attachment-tab-1" parent="attachment" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="history" parent="backend" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="340" width="720" x="70" y="1830" as="geometry" />
+        </mxCell>
+        <mxCell id="history-stereotype" parent="history" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="history-title" parent="history" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="History Management" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="history-body" parent="history" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;HistoryEntry, FieldChange&lt;br&gt;Append-only audit history&lt;br&gt;Read history for a selected bug&lt;br&gt;Provides: IHistoryService&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="history-glyph" parent="history" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="history-tab-0" parent="history" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="history-tab-1" parent="history" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="data" parent="backend" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="380" width="720" x="1280" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="data-stereotype" parent="data" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="data-title" parent="data" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Data Access" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="data-body" parent="data" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Repositories and Unit of Work&lt;br&gt;Read/write domain data and metadata&lt;br&gt;Shared transaction for bug and history&lt;br&gt;Provides: repository interfaces&lt;br&gt;Provides: IUnitOfWork&lt;/div&gt;" vertex="1">
+          <mxGeometry height="255" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="data-glyph" parent="data" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="data-tab-0" parent="data" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="data-tab-1" parent="data" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="260" width="720" x="1400" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="web-stereotype" parent="web" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«component»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="web-title" parent="web" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Web Client" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="web-body" parent="web" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Screens 01–08&lt;br&gt;Projects, bug forms and history&lt;br&gt;Tester / Developer / Team lead&lt;/div&gt;" vertex="1">
+          <mxGeometry height="135" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="web-glyph" parent="web" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="42" width="42" x="649" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="web-tab-0" parent="web" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="web-tab-1" parent="web" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="" vertex="1">
+          <mxGeometry height="10" width="22" x="640" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="files" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="340" width="720" x="3850" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="files-stereotype" parent="files" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«storage»" vertex="1">
+          <mxGeometry height="35" width="720" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="files-title" parent="files" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="File Storage" vertex="1">
+          <mxGeometry height="45" width="720" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="files-body" parent="files" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Screenshot and log contents&lt;br&gt;Binary data addressed by storage key&lt;br&gt;Provides: IFileStore&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="720" y="119" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-0" edge="1" parent="1" source="web" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-0-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="HTTPS / JSON" vertex="1">
+          <mxGeometry height="38" width="216" x="1827" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-1" edge="1" parent="1" source="api" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" target="project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-1-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IProjectService" vertex="1">
+          <mxGeometry height="38" width="270" x="1800" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-2" edge="1" parent="1" source="api" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.0;exitY=0.48484848484848486;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" target="bug">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="550" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dependency-label-2-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IBugService" vertex="1">
+          <mxGeometry height="38" width="198" x="876" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-3" edge="1" parent="1" source="api" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=1.0;exitY=0.48484848484848486;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" target="attachment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2970" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dependency-label-3-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IAttachmentService" vertex="1">
+          <mxGeometry height="38" width="324" x="2383" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-4" edge="1" parent="1" source="bug" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=1.0;exitY=0.29411764705882354;entryX=0.0;entryY=0.29411764705882354;exitPerimeter=0;entryPerimeter=0;" target="project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-4-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IProjectAccess" vertex="1">
+          <mxGeometry height="38" width="252" x="1029" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-5" edge="1" parent="1" source="attachment" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.0;exitY=0.5294117647058824;entryX=1.0;entryY=0.5294117647058824;exitPerimeter=0;entryPerimeter=0;" target="project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-5-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IProjectAccess" vertex="1">
+          <mxGeometry height="38" width="252" x="2239" y="1650" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-6" edge="1" parent="1" source="bug" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" target="history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-6-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IHistoryService" vertex="1">
+          <mxGeometry height="38" width="270" x="625" y="2190" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-7" edge="1" parent="1" source="bug" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=1.0;exitY=0.8235294117647058;entryX=0.0;entryY=0.34210526315789475;exitPerimeter=0;entryPerimeter=0;" target="data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="1790" />
+              <mxPoint x="1120" y="2550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dependency-label-7-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IRepositories + IUnitOfWork" vertex="1">
+          <mxGeometry height="38" width="486" x="597" y="2115" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-8" edge="1" parent="1" source="project" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" target="data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-8-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IProjectRepository" vertex="1">
+          <mxGeometry height="38" width="324" x="1798" y="2100" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-9" edge="1" parent="1" source="history" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=1.0;exitY=0.47058823529411764;entryX=0.0;entryY=0.7105263157894737;exitPerimeter=0;entryPerimeter=0;" target="data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-9-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IHistoryRepository" vertex="1">
+          <mxGeometry height="38" width="324" x="993" y="2650" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-10" edge="1" parent="1" source="attachment" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.5;exitY=1.0;entryX=1.0;entryY=0.5263157894736842;exitPerimeter=0;entryPerimeter=0;" target="data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2970" y="2620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dependency-label-10-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IAttachmentRepository" vertex="1">
+          <mxGeometry height="38" width="378" x="3031" y="2140" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-11" edge="1" parent="1" source="attachment" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=1.0;exitY=0.5294117647058824;entryX=0.0;entryY=0.5294117647058824;exitPerimeter=0;entryPerimeter=0;" target="files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-label-11-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="IFileStore" vertex="1">
+          <mxGeometry height="38" width="180" x="3500" y="1650" as="geometry" />
+        </mxCell>
+        <mxCell id="dependency-12" edge="1" parent="1" source="data" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;dashPattern=8 5;endArrow=open;endSize=15;endFill=0;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1760" y="3150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dependency-label-12-0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=25;fillColor=#ffffff;" value="SQL" vertex="1">
+          <mxGeometry height="38" width="80" x="1800" y="2970" as="geometry" />
+        </mxCell>
+        <mxCell id="foyS5flmW5mghvuNHPhp-3" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="470" width="860" x="1400" y="3150" as="geometry" />
+        </mxCell>
+        <mxCell id="foyS5flmW5mghvuNHPhp-1" parent="foyS5flmW5mghvuNHPhp-3" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" value="" vertex="1">
+          <mxGeometry height="470" width="440" x="150" as="geometry" />
+        </mxCell>
+        <mxCell id="database-stereotype" parent="foyS5flmW5mghvuNHPhp-3" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=24;" value="«database»" vertex="1">
+          <mxGeometry height="35" width="720" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="database-title" parent="foyS5flmW5mghvuNHPhp-3" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;align=center;fontSize=31;fontStyle=1;" value="Relational Database" vertex="1">
+          <mxGeometry height="45" width="720" x="10" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="database-body" parent="foyS5flmW5mghvuNHPhp-3" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#000000;fontFamily=Arial;align=left;verticalAlign=top;fontSize=24;spacingLeft=24;" value="&lt;div style=&quot;line-height:42px&quot;&gt;Users, projects, bugs and plans&lt;br&gt;Attempts, verifications and history&lt;br&gt;Attachment metadata and environments&lt;/div&gt;" vertex="1">
+          <mxGeometry height="147" width="720" x="140" y="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

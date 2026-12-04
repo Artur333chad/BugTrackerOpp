@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      {% block title %}{% endblock %} · Баг-трекер</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/app.css">
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Главная навигация">
+        <a class="brand" href="/">Баг-трекер</a>
+        {% if user %}
+          <a href="/">Проекты</a><a href="/bugs">Баги</a>
+          <div class="account"><span>{% if project %}{{ project.role }} · {% endif %}{{ user.display_name }}</span>
+            <form method="post" action="/logout">
+              <button class="link-button">Выйти</button>
+            </form>
+          </div>
+        {% endif %}
+      </nav>
+    </header>
+    <main>
+      {% block body %}{% endblock %}
+    </main>
+  </body>
+</html>
