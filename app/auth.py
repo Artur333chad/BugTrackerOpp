@@ -22,11 +22,7 @@ def signed_in(request: Request, db=Depends(database)):
     token = request.cookies.get("session", "")
     user = db.execute(
         """
-        SELECT u.id, u.display_name,
-               u.can_start_project OR EXISTS (
-                   SELECT 1 FROM project_members m
-                   WHERE m.user_id = u.id AND m.role = 'Тимлид'
-               ) AS can_create_project
+        SELECT u.id, u.display_name
         FROM users u JOIN sessions s ON s.user_id = u.id
         WHERE s.token_hash = %s AND s.expires_at > now()
     """,

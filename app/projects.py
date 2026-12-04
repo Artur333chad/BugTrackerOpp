@@ -7,7 +7,7 @@ from .db import database
 from .forms import page, read_fields, redirect, submitted
 
 router = APIRouter()
-ROLES = ("Тимлид", "Разработчик", "Тестировщик")
+MEMBER_ROLES = ("Разработчик", "Тестировщик")
 
 
 def projects_for(db, user):
@@ -47,22 +47,16 @@ def account_directory(db):
     ).fetchall()
 
 
-def team_lead(user=Depends(signed_in)):
-    if not user["can_create_project"]:
-        raise HTTPException(403, "Создавать проекты может только тимлид")
-    return user
-
-
 @router.get("/projects/new")
-def project_form(request: Request, user=Depends(team_lead), db=Depends(database)):
+def project_form(request: Request, user=Depends(signed_in), db=Depends(database)):
     return page(
-        request, "project_form", user=user, accounts=account_directory(db), selected={}, roles=ROLES
+        request, "project_form", user=user, accounts=account_directory(db), selected={}, roles=MEMBER_ROLES
     )
 
 
 @router.post("/projects/new")
 def create_project(
-    request: Request, user=Depends(team_lead), form=Depends(submitted), db=Depends(database)
+    request: Request, user=Depends(signed_in), form=Depends(submitted), db=Depends(database)
 ):
     values, errors = read_fields(
         form, ("name", "current_version"), ("description", "repository_url")
@@ -80,7 +74,7 @@ def create_project(
     for key in form.getlist("member_id"):
         uid = available.get(key)
         role = form.get(f"role_{key}")
-        if uid is None or uid in members or role not in ROLES:
+        if uid is None or uid in members or role not in MEMBER_ROLES:
             errors["members"] = "Проверьте выбранных участников и их роли."
             continue
         members[uid] = role
@@ -94,7 +88,7 @@ def create_project(
             errors=errors,
             accounts=accounts,
             selected=members,
-            roles=ROLES,
+            roles=MEMBER_ROLES,
         )
     with db.transaction():
         project = db.execute(

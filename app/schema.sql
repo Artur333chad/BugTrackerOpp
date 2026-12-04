@@ -9,7 +9,6 @@ CREATE TABLE IF NOT EXISTS sessions (
     user_id integer NOT NULL REFERENCES users,
     expires_at timestamptz NOT NULL DEFAULT now() + interval '7 days'
 );
-ALTER TABLE users ADD COLUMN IF NOT EXISTS can_start_project boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS projects (
     id serial PRIMARY KEY,
     name text NOT NULL,

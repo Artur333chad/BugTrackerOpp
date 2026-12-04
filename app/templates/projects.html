@@ -2,9 +2,7 @@
 {% block title %}Проекты{% endblock %}
 {% block body %}
   <h1>Проекты</h1>
-  {% if user.can_create_project %}
-    <a class="btn btn-primary" href="/projects/new">Добавить проект</a>
-  {% endif %}
+  <a class="btn btn-primary" href="/projects/new">Добавить проект</a>
   <p class="hint">Выберите ПО, для которого нужно отслеживать баги.</p>
   <div class="table-responsive">
     <table class="table">
@@ -30,7 +28,7 @@
           </tr>
         {% else %}
           <tr>
-            <td colspan="5">{% if user.can_create_project %}Проектов пока нет. Добавьте первый проект.{% else %}Вы пока не участвуете в проектах.{% endif %}</td>
+            <td colspan="5">Проектов пока нет. Добавьте первый проект.</td>
           </tr>
         {% endfor %}
       </tbody>
