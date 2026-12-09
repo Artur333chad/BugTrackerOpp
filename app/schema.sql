@@ -64,7 +64,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS bug_registration_once ON bug_history (bug_id)
 
 ALTER TABLE bug_history ADD COLUMN IF NOT EXISTS project_id integer;
 
--- Для старых багов известны автор и время регистрации.
 INSERT INTO bug_history (bug_id, author_id, action, created_at, project_id)
 SELECT b.id, b.reporter_id, 'Регистрация', b.created_at, b.project_id FROM bugs b
 WHERE NOT EXISTS (
@@ -131,6 +130,4 @@ DO $$ BEGIN
 END $$;
 
 
--- Исторический исполнитель остаётся участником того же проекта даже после исключения.
--- Теперь автора истории контролирует составной history_member_fk.
 ALTER TABLE bug_history DROP CONSTRAINT IF EXISTS bug_history_author_id_fkey;

@@ -19,7 +19,6 @@ REJECTED = "Отклонён"
 STATUSES = (NEW, INFO, PLANNED, WORK, REVIEW, CLOSED, REJECTED)
 PRIORITIES = ("Низкий", "Средний", "Высокий", "Критический")
 
-# Кнопка, новый статус и обязательные поля формы.
 ACTIONS = {
     "clarification": ("Запрос уточнения", INFO, ("question",)),
     "reply": ("Ответ автора", NEW, ("answer",)),
