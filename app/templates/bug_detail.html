@@ -1,33 +1,72 @@
 {% extends "base.html" %}
+{% from "fields.html" import field, error with context %}
+{% set labels = {'plan':'Подтвердить и запланировать','clarification':'Запросить уточнение','reject':'Отклонить заявку','reply':'Отправить уточнение','replan':'Изменить план','start':'Взять в работу','submit':'На проверку','close':'Закрыть баг','return':'На доработку'} %}
 {% block title %}Баг #{{ bug.number }}{% endblock %}
 {% block body %}
-  <div class="crumb"><a href="/">Проекты</a> / <a href="/projects/{{ project.id }}/bugs">{{ project.name }}</a> / Баг #{{ bug.number }}</div>
-  <h1>#{{ bug.number }} · {{ bug.title }}</h1>
-  <div class="split">
-    <dl class="details">
-      {% for key,label in [('description','Описание'),('steps','Шаги воспроизведения'),('expected','Ожидаемый результат'),('actual','Фактический результат')] %}
-        <dt>{{ label }}</dt>
-        <dd>
-          {{ bug[key] }}
-        </dd>
-      {% endfor %}
-      {% if files %}<dt>Вложения</dt>
-        {% for f in files %}<dd><a download
-                                   href="/projects/{{ project.id }}/files/{{ f.id }}">{{ f.filename }}</a></dd>
-        {% endfor %}
-      {% endif %}
-    </dl>
-    <aside>
-      <h2>{{ bug.status }}</h2>
-      <dl>
-        {% for key,label in [('display_name','Автор'),('version','Версия с ошибкой'),('priority','Предлагаемый приоритет'),('environment','Окружение')] %}
-          <dt>{{ label }}</dt>
-          <dd>
-            {{ bug[key] or '—' }}
-          </dd>
-        {% endfor %}
-      </dl>
-    </aside>
-  </div>
-  <a href="/projects/{{ project.id }}/bugs">Вернуться к списку багов</a>
+{% set list_url = '/projects/' ~ project.id ~ '/bugs' %}
+{% set url = list_url ~ '/' ~ bug.number %}
+{% set closed = bug.status == 'Закрыт' %}
+<div class="crumb"><a href="/">Проекты</a> / <a href="{{ list_url }}">{{ project.name }}</a> / Баг #{{ bug.number }}</div>
+<h1>{% if closed %}Баг #{{ bug.number }} — закрыт{% elif 'plan' in actions or 'replan' in actions %}Рассмотрение и планирование{% elif 'submit' in actions %}Исправление бага{% elif 'close' in actions %}Проверка исправления{% else %}Карточка бага{% endif %}</h1>
+{% if notice %}<p class="alert alert-info" role="status">{{ notice }}</p>{% endif %}
+{% if closed and attempts %}
+<p>{{ bug.title }}</p>
+<section class="border rounded p-4 mb-4"><h2>Исправление подтверждено</h2>
+<p class="text-success">Статус: {{ bug.status }} · Релиз: {{ attempts[0].release }} · Ответственный: {{ attempts[0].developer }}</p>
+<p>Результат проверки: {{ attempts[0].result }}</p><a href="{{ attempts[0].commit_url }}">Коммит / MR</a></section>
+{% endif %}
+{% if closed %}<details class="mb-3"><summary>Описание, вложения и попытки исправления</summary>{% endif %}
+<div class="row gy-3 gx-4"><div class="{{ 'col-md-6' if actions else 'col-12' }}">
+<section class="border rounded p-4">
+<h2>#{{ bug.number }} · {{ bug.title }}</h2><p class="hint">Статус: {{ bug.status }} · Версия: {{ bug.version }}</p>
+<dl class="details">{% for k,l in [('description','Описание'),('steps','Шаги воспроизведения'),('expected','Ожидаемый результат'),('actual','Фактический результат'),('environment','Окружение'),('priority','Предлагаемый приоритет')] %}
+<dt>{{ l }}</dt><dd>{{ bug[k] or '—' }}</dd>{% endfor %}
+{% if plan %}<dt>План исправления</dt><dd>{{ plan.assignee }} · {{ plan.priority }} · {{ plan.start_date }} — {{ plan.deadline }}</dd>
+<dt>Основание решения</dt><dd>{{ plan.rationale }}</dd>{% endif %}
+{% if files %}<dt>Вложения</dt>{% for f in files %}<dd><a download href="/projects/{{ project.id }}/files/{{ f.id }}">{{ f.filename }}</a></dd>{% endfor %}{% endif %}</dl>
+<small>Автор: {{ bug.display_name }} · {{ bug.created_at.strftime('%d.%m.%Y') }}</small></section>
+{% for f in attempts %}<section class="border rounded p-3 mt-3"><h2>Попытка {{ loop.revindex }} · релиз {{ f.release }}</h2>
+<p>{{ f.developer }} · <a href="{{ f.commit_url }}">Коммит / MR</a></p><p class="clarification-question">{{ f.summary }}</p>
+{% if f.comment %}<p>Комментарий для тестировщика: {{ f.comment }}</p>{% endif %}
+{% if f.tester %}<p>{{ f.tester }} проверил(а) версию {{ f.version }} · {{ 'Исправлено' if f.passed else 'На доработку' }}</p><p>{{ f.result }}</p>{% endif %}</section>{% endfor %}
+</div>
+{% if actions %}<div class="col-md-6">
+{% if 'reply' in actions %}<h2>Вопрос тимлида</h2><p class="clarification-question">{{ history[-1].reason }}</p>{% endif %}
+{% if 'plan' in actions %}<label class="form-label" for="decision">Решение по багу *</label><select class="form-select mb-3" id="decision">
+{% for key in actions %}<option value="{{ key }}" {% if selected_action == key %}selected{% endif %}>{{ labels[key] }}</option>{% endfor %}</select>{% endif %}
+{% for key in actions if key != 'return' %}
+<form class="stack mb-3" data-bug-action="{{ key }}" method="post" enctype="multipart/form-data" action="{{ url }}/{{ key }}">
+<input type="hidden" name="revision" value="{{ bug.revision }}">
+{% if key in ['plan','replan'] %}
+<div class="pair"><div><label class="form-label" for="priority">Приоритет *</label>
+<select id="priority" name="priority" class="form-select" required><option value="">Выберите приоритет</option>{% for p in priorities %}<option {% if values.priority == p %}selected{% endif %}>{{ p }}</option>{% endfor %}</select>{{ error('priority') }}</div>
+<div><label class="form-label" for="assignee">Ответственный *</label><select name="assignee" id="assignee" class="form-select" required>
+<option value="">Выберите разработчика</option>{% for d in developers %}<option value="{{ d.id }}" {% if values.assignee == d.id|string %}selected{% endif %}>{{ d.display_name }} · {{ d.email }}</option>{% endfor %}</select>{{ error('assignee') }}</div></div>
+{% if not developers %}<p><a href="/projects/{{ project.id }}/team">Добавить разработчика в проект</a></p>{% endif %}
+<div class="pair">{{ field('start_date','Начать исправление',true,'date') }}{{ field('deadline','Дедлайн',true,'date') }}</div>
+{{ field('rationale','Основание решения',true,rows=3) }}
+{% if key == 'replan' %}{{ field('reason','Причина изменения плана',true,rows=2) }}{% endif %}
+{% elif key == 'clarification' %}{{ field('question','Что нужно уточнить у автора?',true,rows=4) }}
+{% elif key == 'reject' %}{{ field('reason','Причина отклонения',true,rows=3) }}
+{% elif key == 'reply' %}{{ field('answer','Уточнение к описанию',true,rows=4) }}
+{% elif key == 'submit' %}
+{{ field('summary','Выполненное исправление',true,rows=4) }}{{ field('release','Релиз с исправлением',true) }}
+{{ field('commit_url','Ссылка на коммит / MR',true,'url') }}{{ field('comment','Комментарий для тестировщика',rows=3) }}
+{% elif key == 'close' %}
+{{ field('version','Проверенная версия',true) }}{{ field('result','Результат проверки',true,rows=4) }}
+{% endif %}
+{% if key in ['reply','close'] %}<label>Скриншоты или логи<input type="file" name="files" multiple class="form-control"></label>{{ error('files') }}{% endif %}
+<div class="actions"><button class="btn {{ 'btn-success' if key == 'close' else 'btn-primary' }}">{{ 'Сохранить план' if key in ['plan','replan'] else labels[key] }}</button>
+{% if key == 'close' %}<button class="btn btn-outline-danger" formaction="{{ url }}/return">На доработку</button>{% endif %}
+<a class="btn btn-outline-secondary" href="{{ list_url }}">Назад</a></div>
+</form>{% endfor %}</div>{% endif %}</div>
+{% if closed %}</details>{% endif %}
+<h2 class="mt-4">История изменений</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>Дата и время (UTC)</th><th>Участник</th><th>Событие</th></tr></thead>
+<tbody>{% for h in history %}<tr><td>{{ h.created_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ h.display_name }}</td><td>{{ h.action }}
+{% if h.reason %}<div class="clarification-question">{{ h.reason }}</div>{% endif %}
+{% for f in files if f.event_id == h.id %}<div><a download href="/projects/{{ project.id }}/files/{{ f.id }}">{{ f.filename }}</a></div>{% endfor %}
+{% if h.initial_values and h.action != 'Регистрация' %}{% for k,v in h.initial_values.items() %}{% if v is sequence and v is not string and v|length == 2 and v[0] != v[1] %}<div><small>{{ k }}: {{ v[0] or '—' }} → {{ v[1] }}</small></div>{% endif %}{% endfor %}{% endif %}
+</td></tr>{% endfor %}</tbody></table></div>
+<a class="btn btn-outline-secondary mt-3" href="{{ list_url }}">К списку багов</a>
 {% endblock %}

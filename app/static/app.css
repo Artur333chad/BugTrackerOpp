@@ -183,3 +183,10 @@ dd {
     flex-wrap: wrap;
   }
 }
+
+.clarification-question {
+  white-space: pre-wrap;
+}
+
+.actions, .filters { flex-wrap: wrap; }
+.actions .form-select { width: auto; }

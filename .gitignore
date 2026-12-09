@@ -1,0 +1,7 @@
+docs/
+*.md
+*.drawio
+__pycache__/
+*.pyc
+.venv/
+.env

@@ -1,20 +1,26 @@
-from pathlib import Path
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
-from psycopg.types.json import Jsonb
-from starlette.datastructures import UploadFile
 
 from .auth import signed_in
 from .db import database
 from .forms import page, read_fields, redirect, submitted
-from .projects import accessible_project, projects_for
+from .projects import accessible_project, projects_for, lock_project
+from .workflow import (
+    ACTIONS,
+    PRIORITIES,
+    STATUSES,
+    available_actions,
+    current_plan,
+    record_event,
+    save_transition,
+    uploads,
+)
 
 router = APIRouter()
 
 
-PRIORITIES = ("Низкий", "Средний", "Высокий", "Критический")
 ENVIRONMENTS = (
     "Windows 11, Chrome",
     "Windows 11, Firefox",
@@ -34,8 +40,12 @@ def bugs(
     project = accessible_project(project_id, user, db) if project_id is not None else None
     rows = db.execute(
         """
-        SELECT b.*, p.name AS project_name FROM bugs b JOIN projects p ON p.id=b.project_id
-        JOIN project_members m ON m.project_id=p.id WHERE m.user_id=%s
+        SELECT b.*, p.name AS project_name, COALESCE(fp.priority,b.priority) AS effective_priority,
+               fp.deadline, u.display_name AS assignee, fp.assignee_id,
+               (fp.deadline < CURRENT_DATE AND b.status NOT IN ('Закрыт','Отклонён')) AS overdue
+        FROM bugs b JOIN projects p ON p.id=b.project_id
+        LEFT JOIN fix_plans fp ON fp.bug_id=b.id LEFT JOIN users u ON u.id=fp.assignee_id
+        JOIN project_members m ON m.project_id=p.id WHERE m.active AND m.user_id=%s
         AND (%s::int IS NULL OR p.id=%s) ORDER BY b.id DESC
     """,
         (user["id"], project_id, project_id),
@@ -46,6 +56,7 @@ def bugs(
         project=project,
         user=user,
         bugs=rows,
+        statuses=STATUSES,
         priorities=PRIORITIES,
         can_report=bool(project and project["role"] in REPORTER_ROLES),
     )
@@ -108,14 +119,7 @@ def create_bug(
         errors["priority"] = "Выберите приоритет из списка."
     if values["environment"] and values["environment"] not in ENVIRONMENTS:
         errors["environment"] = "Выберите окружение из списка."
-    files = []
-    for item in form.getlist("files"):
-        if not isinstance(item, UploadFile) or not item.filename:
-            continue
-        if len(files) == 5 or item.size > 5 * 1024**2:
-            errors["files"] = "Можно добавить до пяти файлов размером до 5 МиБ каждый."
-            break
-        files.append(item)
+    files = uploads(form, errors)
     if errors:
         return page(
             request,
@@ -130,6 +134,8 @@ def create_bug(
             errors=errors,
         )
     with db.transaction():
+        lock_project(db, project["id"])
+        reporting_project(project["id"], user, db)
         counter = db.execute(
             "UPDATE projects SET next_number=next_number+1 WHERE id=%s RETURNING next_number-1 AS n",
             (project["id"],),
@@ -145,18 +151,9 @@ def create_bug(
         initial_values = dict(
             values, number=bug["number"], status="Новый", project_id=project["id"]
         )
-        db.execute(
-            """
-            INSERT INTO bug_history (bug_id, author_id, action, initial_values)
-            VALUES (%s, %s, 'Регистрация', %s)
-        """,
-            (bug["id"], user["id"], Jsonb(initial_values)),
+        record_event(
+            db, bug["id"], project["id"], user["id"], "Регистрация", "", initial_values, files
         )
-        for item in files:
-            db.execute(
-                "INSERT INTO attachments (bug_id,filename,content) VALUES (%s,%s,%s)",
-                (bug["id"], Path(item.filename).name, item.file.read()),
-            )
     return redirect(f"/projects/{project['id']}/bugs/{bug['number']}")
 
 
@@ -168,6 +165,10 @@ def bug_detail(
     user=Depends(signed_in),
     db=Depends(database),
 ):
+    return render_bug(request, db, project, number, user)
+
+
+def render_bug(request, db, project, number, user, **form_state):
     bug = db.execute(
         """
         SELECT b.*, u.display_name FROM bugs b JOIN users u ON u.id=b.reporter_id
@@ -178,9 +179,118 @@ def bug_detail(
     if not bug:
         raise HTTPException(404, "Баг не найден")
     files = db.execute(
-        "SELECT id, filename FROM attachments WHERE bug_id=%s ORDER BY id", (bug["id"],)
+        "SELECT id, event_id, filename FROM attachments WHERE bug_id=%s ORDER BY id", (bug["id"],)
     ).fetchall()
-    return page(request, "bug_detail", user=user, project=project, bug=bug, files=files)
+    history = db.execute(
+        """
+        SELECT h.*, u.display_name FROM bug_history h JOIN users u ON u.id=h.author_id
+        WHERE h.bug_id=%s ORDER BY h.id
+    """,
+        (bug["id"],),
+    ).fetchall()
+    plan = current_plan(db, bug["id"])
+    actions = available_actions(bug, project["role"], user["id"], plan)
+    developers = (
+        db.execute(
+            """
+        SELECT u.id, u.display_name, u.email FROM users u JOIN project_members m ON m.user_id=u.id
+        WHERE m.project_id=%s AND m.active AND m.role='Разработчик' ORDER BY u.display_name,u.email
+    """,
+            (project["id"],),
+        ).fetchall()
+        if "plan" in actions or "replan" in actions
+        else []
+    )
+    attempts = db.execute(
+        """
+        SELECT f.*, u.display_name AS developer, v.version, v.result, v.passed, t.display_name AS tester
+        FROM fix_attempts f JOIN users u ON u.id=f.developer_id
+        LEFT JOIN verifications v ON v.attempt_id=f.id LEFT JOIN users t ON t.id=v.tester_id
+        WHERE f.bug_id=%s ORDER BY f.id DESC
+    """,
+        (bug["id"],),
+    ).fetchall()
+    defaults = {"priority": bug["priority"]}
+    if plan:
+        defaults.update(
+            priority=plan["priority"],
+            assignee=str(plan["assignee_id"]),
+            start_date=plan["start_date"],
+            deadline=plan["deadline"],
+            rationale=plan["rationale"],
+        )
+    if attempts:
+        defaults["version"] = attempts[0]["release"]
+    defaults.update(form_state.pop("values", {}))
+    return page(
+        request,
+        "bug_detail",
+        user=user,
+        project=project,
+        bug=bug,
+        files=files,
+        history=history,
+        plan=plan,
+        actions=actions,
+        developers=developers,
+        attempts=attempts,
+        priorities=PRIORITIES,
+        values=defaults,
+        **form_state,
+    )
+
+
+@router.post("/projects/{project_id}/bugs/{number}/{action}")
+def transition(
+    request: Request,
+    number: int,
+    action: str,
+    project=Depends(accessible_project),
+    user=Depends(signed_in),
+    form=Depends(submitted),
+    db=Depends(database),
+):
+    if action not in ACTIONS:
+        raise HTTPException(404, "Действие не найдено")
+    pid = project["id"]
+    with db.transaction():
+        lock_project(db, pid)
+        project = accessible_project(pid, user, db)
+        bug = db.execute(
+            "SELECT * FROM bugs WHERE project_id=%s AND number=%s FOR UPDATE", (pid, number)
+        ).fetchone()
+        if not bug:
+            raise HTTPException(404, "Баг не найден")
+        revision = form.get("revision")
+        if revision != str(bug["revision"]) and not (
+            revision is None and action == "clarification" and bug["revision"] == 0
+        ):
+            return render_bug(
+                request,
+                db,
+                project,
+                number,
+                user,
+                code=409,
+                notice="Карточка изменилась. Проверьте текущий статус и план.",
+            )
+        plan = current_plan(db, bug["id"])
+        if action not in available_actions(bug, project["role"], user["id"], plan):
+            raise HTTPException(403, "Действие недоступно для вашей роли или статуса бага")
+        values, errors = save_transition(db, pid, user, bug, plan, action, form)
+        if errors:
+            return render_bug(
+                request,
+                db,
+                project,
+                number,
+                user,
+                code=422,
+                values=values,
+                errors=errors,
+                selected_action=action,
+            )
+    return redirect(f"/projects/{pid}/bugs/{number}")
 
 
 @router.get("/projects/{project_id}/files/{file_id}")

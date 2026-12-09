@@ -5,6 +5,10 @@
   <h1>{{ 'Баги проекта' if project else 'Все баги' }}</h1>
   {% if can_report %}<a class="btn btn-primary"
                         href="/projects/{{ project.id }}/bugs/new">Зарегистрировать баг</a>{% endif %}
+  {% if project %}<a class="btn btn-outline-secondary" href="/projects/{{ project.id }}/team">Участники проекта</a>{% endif %}
+  <button type="button" class="btn btn-outline-secondary" id="closed-bugs">История закрытых багов</button>
+  {% set late = bugs|selectattr('overdue')|list %}
+  {% if late %}<p class="alert alert-warning mt-3">Истёк срок исправления: {% for b in late %}<a href="/projects/{{ b.project_id }}/bugs/{{ b.number }}">#{{ b.number }} · {{ b.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
   <div class="filters">
     <div>
       <label for="query">Поиск</label><input class="form-control"
@@ -12,6 +16,9 @@
                                              placeholder="Название или номер бага">
     </div>
     <div>
+      <label for="status-filter">Статус</label><select id="status-filter" class="form-select"><option value="">Все статусы</option>
+      {% for s in statuses %}<option>{{ s }}</option>{% endfor %}</select>
+    </div><div>
       <label for="priority-filter">Приоритет</label>
       <select id="priority-filter" class="form-select">
         <option value="">Все приоритеты</option>
@@ -21,6 +28,8 @@
       </select>
     </div>
   </div>
+  <label for="assignee-filter">Ответственный</label><select id="assignee-filter" class="form-select mb-3"><option value="">Все участники</option><option value="-">Не назначен</option>
+  {% for b in bugs|selectattr('assignee_id')|unique(attribute='assignee_id') %}<option value="{{ b.assignee_id }}">{{ b.assignee }}</option>{% endfor %}</select>
   <div class="table-responsive">
     <table class="table">
       <thead>
@@ -30,16 +39,16 @@
       <tbody>
         {% for b in bugs %}
           <tr data-search="#{{ b.number }} {{ b.title }}"
-              data-priority="{{ b.priority }}">
+              data-priority="{{ b.effective_priority }}" data-status="{{ b.status }}" data-assignee="{{ b.assignee_id or '-' }}">
             <td>
               <a href="/projects/{{ b.project_id }}/bugs/{{ b.number }}">#{{ b.number }}</a>
             </td>
             <td>
               <a href="/projects/{{ b.project_id }}/bugs/{{ b.number }}">{{ b.title }}</a>
             </td>{% if not project %}<td>{{ b.project_name }}</td>{% endif %}<td>{{ b.status }}</td>
-            <td>{{ b.priority or '—' }}</td>
-            <td>Не назначен</td>
-            <td>—</td>
+            <td>{{ b.effective_priority or '—' }}</td>
+            <td>{{ b.assignee or 'Не назначен' }}</td>
+            <td>{{ b.deadline.strftime('%d.%m.%Y') if b.deadline else '—' }}</td>
           </tr>
         {% else %}
           <tr>
@@ -52,4 +61,6 @@
       </tbody>
     </table>
   </div>
+<div id="bug-pages" class="actions mt-3" hidden><button type="button" class="btn btn-outline-secondary" id="prev-page">Назад</button>
+  <span id="page-number"></span><button type="button" class="btn btn-outline-secondary" id="next-page">Вперёд</button></div>
 {% endblock %}

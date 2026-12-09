@@ -10,25 +10,25 @@
         <div>
           <label for="project" class="form-label">ПО *</label>
           <select id="project" name="selected_project" class="form-select">
-            {% for p in projects %}
-              <option value="{{ p.id }}"
-                      data-version="{{ p.current_version }}"
-                      {% if p.id == project.id %}selected{% endif %}>{{ p.name }}</option>
+            {% for option in projects %}
+              <option value="{{ option.id }}"
+                      data-version="{{ option.current_version }}"
+                      {% if option.id == project.id %}selected{% endif %}>{{ option.name }}</option>
             {% endfor %}
           </select>
         </div>
-        {{ field('version','Версия с ошибкой',true) }}
+        {{ field('version', 'Версия с ошибкой', true) }}
       </div>
-      {{ field('title','Название',true) }}
-      {{ field('description','Описание',true,rows=2) }}
-      {{ field('steps','Шаги воспроизведения',true,rows=3) }}
+      {{ field('title', 'Название', true) }}
+      {{ field('description', 'Описание', true,rows=2) }}
+      {{ field('steps', 'Шаги воспроизведения', true,rows=3) }}
       <div class="pair">
-        {{ field('expected','Ожидаемый результат',true,rows=2) }}
-        {{ field('actual','Фактический результат',true,rows=2) }}
+        {{ field('expected', 'Ожидаемый результат', true,rows=2) }}
+        {{ field('actual', 'Фактический результат', true,rows=2) }}
       </div>
       <div class="pair">
-        {{ select('priority','Предлагаемый приоритет',priorities) }}
-        {{ select('environment','Окружение',environments) }}
+        {{ select('priority', 'Предлагаемый приоритет', priorities) }}
+        {{ select('environment', 'Окружение', environments) }}
       </div>
       <div>
         <label class="btn btn-outline-secondary file-label">
@@ -38,9 +38,9 @@
                                  id="files"
                                  class="visually-hidden">
         </label>
-        <small id="filenames"></small>{{ error("files") }}
+        <small id="filenames">До 5 файлов по 5 МиБ</small>{{ error("files") }}
       </div>
-      {{ actions('Зарегистрировать','/projects/' ~ project.id ~ '/bugs') }}
+      {{ actions('Зарегистрировать', '/projects/' ~ project.id ~ '/bugs') }}
     </form>
     <aside>
       <h2>После регистрации</h2>

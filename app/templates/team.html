@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Участники проекта{% endblock %}
+{% block body %}
+<div class="crumb"><a href="/">Проекты</a> / <a href="/projects/{{ project.id }}/bugs">{{ project.name }}</a> / Участники</div>
+<h1>Участники проекта</h1>
+{% if error %}<p role="alert" class="alert alert-warning">{{ error }}</p>{% endif %}
+<div class="table-responsive"><table class="table">
+<thead><tr><th>Имя</th><th>Почта</th><th>Роль</th><th>Действие</th></tr></thead>
+<tbody>{% for m in members %}
+<tr><td>{{ m.display_name }}</td><td>{{ m.email }}</td><td>{{ m.role }}</td><td>
+{% if project.role == 'Тимлид' and m.role != 'Тимлид' %}
+<form method="post" class="actions">
+<input type="hidden" name="member" value="{{ m.id }}">
+<select name="role" class="form-select" aria-label="Новая роль для {{ m.display_name }}">
+{% for r in roles %}<option {% if m.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}
+</select><button name="action" value="role" class="btn btn-outline-primary">Сменить роль</button>
+<button name="action" value="remove" class="btn btn-outline-danger">Исключить</button>
+</form>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% if project.role == 'Тимлид' %}
+<h2 class="mt-4">Добавить участника</h2>
+{% if candidates %}
+<form method="post" class="stack narrow">
+<label>Поиск по имени или почте<input id="candidate-search" type="search" class="form-control"></label>
+<label>Аккаунт<select id="candidate" name="member" class="form-select" required><option value="">Выберите пользователя</option>
+{% for u in candidates %}<option value="{{ u.id }}">{{ u.display_name }} · {{ u.email }}</option>{% endfor %}</select></label>
+<label>Роль<select class="form-select" name="role">{% for r in roles %}<option>{{ r }}</option>{% endfor %}</select></label>
+<div><button class="btn btn-primary" name="action" value="add">Добавить в проект</button></div>
+</form>{% else %}<p>Все зарегистрированные пользователи уже в команде.</p>{% endif %}{% endif %}
+{% endblock %}
