@@ -45,7 +45,7 @@
 {% if not developers %}<p><a href="/projects/{{ project.id }}/team">Добавить разработчика в проект</a></p>{% endif %}
 <div class="pair">{{ field('start_date','Начать исправление',true,'date') }}{{ field('deadline','Дедлайн',true,'date') }}</div>
 {{ field('rationale','Основание решения',true,rows=3) }}
-{% if key == 'replan' %}{{ field('reason','Причина изменения плана',true,rows=2) }}{% endif %}
+{{ field('reason' if key == 'replan' else 'plan_reason_hint','Причина изменения плана',key == 'replan',rows=2,disabled=key == 'plan',placeholder='Заполняется при изменении плана') }}
 {% elif key == 'clarification' %}{{ field('question','Что нужно уточнить у автора?',true,rows=4) }}
 {% elif key == 'reject' %}{{ field('reason','Причина отклонения',true,rows=3) }}
 {% elif key == 'reply' %}{{ field('answer','Уточнение к описанию',true,rows=4) }}

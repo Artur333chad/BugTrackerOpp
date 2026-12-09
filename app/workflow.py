@@ -35,7 +35,7 @@ ACTIONS = {
     ),
     "start": ("Начало работы", WORK, ()),
     "submit": ("Исправление передано на проверку", REVIEW, ("summary", "release", "commit_url")),
-    "return": ("Возврат на доработку", WORK, ("version", "result")),
+    "return": ("Возврат на доработку", PLANNED, ("version", "result")),
     "close": ("Исправление подтверждено", CLOSED, ("version", "result")),
 }
 

@@ -2,7 +2,7 @@
   {% if errors.get(name) %}
     <div class="invalid-feedback d-block" role="alert">{{ errors[name] }}</div>{% endif %}
 {% endmacro %}
-{% macro field(name, label, required=false, type='text', rows=0, placeholder='', autocomplete='off') %}
+{% macro field(name, label, required=false, type='text', rows=0, placeholder='', autocomplete='off', disabled=false) %}
   <div><label class="form-label" for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
     {% if rows %}
       <textarea id="{{ name }}"
@@ -11,7 +11,7 @@
                 rows="{{ rows }}"
                 maxlength="8000"
                 placeholder="{{ placeholder }}"
-                {% if required %}required{% endif %}>{{ values.get(name,'') }}</textarea>
+                {% if required %}required{% endif %}{% if disabled %} disabled{% endif %}>{{ values.get(name,'') }}</textarea>
     {% else %}
       <input id="{{ name }}"
              class="form-control"
